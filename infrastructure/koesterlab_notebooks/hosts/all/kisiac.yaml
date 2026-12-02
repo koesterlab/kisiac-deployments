@@ -17,6 +17,7 @@ software:
   - kubectl
   - direnv
   - libsecret-tools # allow to store (in DE-managed keyring) and access secrets from CLI
+  - tmux
 
 user_update_hooks:
   - dconf update # to capture the compose key dconf setting via dconf.d
