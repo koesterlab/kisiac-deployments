@@ -3,7 +3,7 @@ users:
     managed: false # let the user be managed via the DE
 
 system_pre_update_hooks:
-  - flatpak remote-add notion https://app.linux-packages.notion.com/notion.flatpakrepo
+  - flatpak remote-add --if-not-exists notion https://app.linux-packages.notion.com/notion.flatpakrepo
 
 software:
   - flatpak:zotero
