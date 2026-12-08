@@ -9,7 +9,6 @@ system_pre_update_hooks:
 system_software:
   - flatpak:discord
   - flatpak:mattermost
-  - seafile
   - flatpak:zoom
   - direnv
   - libsecret-tools
