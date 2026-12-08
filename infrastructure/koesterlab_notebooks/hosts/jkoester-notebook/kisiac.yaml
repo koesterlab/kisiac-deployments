@@ -6,11 +6,10 @@ system_pre_update_hooks:
   - flatpak remote-add --if-not-exists notion https://app.linux-packages.notion.com/notion.flatpakrepo
 
 system_software:
-  - flatpak:zotero
-  - flatpak:obsidian
+  - flatpak:org.zotero.Zotero
   - remove:evolution
-  - flatpak:thunderbird
-  - flatpak:notion
+  - flatpak:org.mozilla.thunderbird
+  - flatpak:com.notion.app.desktop.notion
 
 
 user_update_hooks:

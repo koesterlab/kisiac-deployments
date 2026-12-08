@@ -7,13 +7,13 @@ system_pre_update_hooks:
   - sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 system_software:
-  - flatpak:discord
-  - flatpak:mattermost
-  - flatpak:zoom
+  - flatpak:com.discordapp.Discord
+  - flatpak:com.mattermost.Desktop
+  - flatpak:us.zoom.Zoom
   - direnv
   - libsecret-tools
-  - flatpak:gimp
-  - flatpak:inkscape
+  - flatpak:org.gimp.GIMP
+  - flatpak:org.inkscape.Inkscape
   - code
   - kubectl
   - direnv
