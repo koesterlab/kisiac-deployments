@@ -6,7 +6,7 @@ system_pre_update_hooks:
   - sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
   - sudo chmod a+r /etc/apt/keyrings/docker.asc
 
-software:
+system_software:
   - flatpak:discord
   - flatpak:mattermost
   - seafile

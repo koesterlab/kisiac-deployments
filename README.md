@@ -36,7 +36,7 @@ users:
   johannes:
     managed: false # let the user be managed via the DE
 
-software:
+system_software:
   - flatpak:zotero
   - flatpak:obsidian
   - remove:evolution

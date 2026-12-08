@@ -5,7 +5,7 @@ users:
 system_pre_update_hooks:
   - flatpak remote-add --if-not-exists notion https://app.linux-packages.notion.com/notion.flatpakrepo
 
-software:
+system_software:
   - flatpak:zotero
   - flatpak:obsidian
   - remove:evolution
