@@ -6,6 +6,18 @@ system_pre_update_hooks:
   - sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
   - sudo chmod a+r /etc/apt/keyrings/docker.asc
 
+system_post_update_hooks:
+  # Generate and export DavMail SSL certificate if it doesn't exist
+  - |
+    if [ ! -e /etc/davmail/keystore.p12 ]
+    then
+      keytool -genkey -keyalg rsa -keysize 2048 -storepass password -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net
+      keytool -exportcert -rfc -alias davmail -keystore ~/.local/share/davmail/davmail.p12 -storepass changeit -file /usr/local/share/ca-certificates/davmail.crt
+      update-ca-certificates
+      echo "Davmail EWS bridge SSL certificate generated, relogin to ensure that the system sees it."
+    fi
+  - systemctl enable davmail && systemctl start davmail
+
 system_software:
   - flatpak:com.discordapp.Discord
   - flatpak:com.mattermost.Desktop
