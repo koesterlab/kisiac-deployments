@@ -45,3 +45,8 @@ system_software:
 user_update_hooks:
   - gnome-extensions disable zorin-printers@zorinos.com # the printer extension is buggy
 ```
+
+
+### UME EWS access
+
+The deployment sets up a properly configured local [davmail-server](https://davmail.sourceforge.net) that allows to access EWS SSL-secured via IMAP (localhost:1143) and SMTP (localhost:1025) and the regular mail login.
