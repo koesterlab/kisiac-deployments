@@ -9,7 +9,7 @@ system_software:
   - flatpak:org.zotero.Zotero
   - remove:evolution
   - flatpak:org.mozilla.thunderbird
-  - flatpak:com.notion.app.desktop.notion
+  - flatpak:notion:com.notion.app.desktop.notion
 
 
 user_update_hooks:
