@@ -4,7 +4,7 @@ __definitions__:
   - import secrets
 
 vars:
-  davmail_ssl_pass: ?secrets.token_hex(16)
+  davmail_ssl_pass: ?secrets.token_hex()
 
 system_pre_update_hooks:
   - sudo apt-get --yes install gpg
@@ -14,15 +14,10 @@ system_pre_update_hooks:
   - sudo chmod a+r /etc/apt/keyrings/docker.asc
 
 system_post_update_hooks:
-  # Generate and export DavMail SSL certificate if it doesn't exist
-  - > 
-    if [ ! -e /etc/davmail/keystore.p12 ];
-    then
-      keytool -genkey -keyalg rsa -alias davmail -keysize 2048 -storepass {{ davmail_ssl_pass }} -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net;
-      keytool -exportcert -rfc -alias davmail -keystore /etc/davmail/keystore.p12 -storepass {{ davmail_ssl_pass }} -file /usr/local/share/ca-certificates/davmail.crt;
-      update-ca-certificates;
-      echo "Davmail EWS bridge SSL certificate generated, relogin to ensure that the system sees it.";
-    fi
+  # (re-)generate and export DavMail SSL certificate
+  - keytool -genkey -keyalg rsa -alias davmail -keysize 2048 -storepass {{ davmail_ssl_pass }} -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net;
+  - keytool -exportcert -rfc -alias davmail -keystore /etc/davmail/keystore.p12 -storepass {{ davmail_ssl_pass }} -file /usr/local/share/ca-certificates/davmail.crt;
+  - update-ca-certificates;
   - systemctl enable davmail-server && systemctl start davmail-server
 
 system_software:
