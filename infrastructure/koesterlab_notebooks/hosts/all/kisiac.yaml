@@ -15,6 +15,7 @@ system_pre_update_hooks:
 
 system_post_update_hooks:
   # (re-)generate and export DavMail SSL certificate
+  - rm -f /etc/davmail/keystore.p12 # necessary to regenerate the certificate
   - keytool -genkey -keyalg rsa -alias davmail -keysize 2048 -storepass {{ davmail_ssl_pass }} -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net;
   - keytool -exportcert -rfc -alias davmail -keystore /etc/davmail/keystore.p12 -storepass {{ davmail_ssl_pass }} -file /usr/local/share/ca-certificates/davmail.crt;
   - update-ca-certificates;
