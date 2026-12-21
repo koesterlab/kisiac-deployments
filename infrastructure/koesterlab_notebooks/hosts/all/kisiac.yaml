@@ -16,7 +16,7 @@ system_post_update_hooks:
       update-ca-certificates;
       echo "Davmail EWS bridge SSL certificate generated, relogin to ensure that the system sees it.";
     fi
-  - systemctl enable davmail && systemctl start davmail
+  - systemctl enable davmail-server && systemctl start davmail-server
 
 system_software:
   - flatpak:com.discordapp.Discord
