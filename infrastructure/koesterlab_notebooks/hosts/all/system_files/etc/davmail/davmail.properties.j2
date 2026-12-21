@@ -50,8 +50,8 @@ davmail.clientSoTimeout=
 # (which can be a symlink).
 davmail.ssl.keystoreType=PKCS12
 davmail.ssl.keystoreFile=/etc/davmail/keystore.p12
-davmail.ssl.keystorePass=changeit
-davmail.ssl.keyPass=changeit
+davmail.ssl.keystorePass={{ davmail_ssl_pass }}
+davmail.ssl.keyPass={{ davmail_ssl_pass }}
 
 # Accept specified certificate even if invalid according to trust store
 davmail.server.certificate.hash=

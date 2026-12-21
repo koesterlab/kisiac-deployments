@@ -1,3 +1,10 @@
+__use_yte__: true
+
+__definitions__:
+  - import secrets
+
+vars:
+  davmail_ssl_pass: ?secrets.token_hex(16)
 
 system_pre_update_hooks:
   - sudo apt-get --yes install gpg
@@ -11,8 +18,8 @@ system_post_update_hooks:
   - > 
     if [ ! -e /etc/davmail/keystore.p12 ];
     then
-      keytool -genkey -keyalg rsa -alias davmail -keysize 2048 -storepass password -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net;
-      keytool -exportcert -rfc -alias davmail -keystore /etc/davmail/keystore.p12 -storepass changeit -file /usr/local/share/ca-certificates/davmail.crt;
+      keytool -genkey -keyalg rsa -alias davmail -keysize 2048 -storepass {{ davmail_ssl_pass }} -keystore /etc/davmail/keystore.p12 -storetype pkcs12 -validity 3650 -dname cn=davmailhostname.company.com,ou=davmail,o=sf,o=net;
+      keytool -exportcert -rfc -alias davmail -keystore /etc/davmail/keystore.p12 -storepass {{ davmail_ssl_pass }} -file /usr/local/share/ca-certificates/davmail.crt;
       update-ca-certificates;
       echo "Davmail EWS bridge SSL certificate generated, relogin to ensure that the system sees it.";
     fi
